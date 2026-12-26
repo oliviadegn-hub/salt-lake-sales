@@ -3,7 +3,7 @@ THE TWENTY-SIXTH: after-Christmas sales in Salt Lake County
 Deploy: go to vercel.com/drop, drag this whole .zip onto the page, name the project, choose Deploy.
 No build step. Framework preset, if asked: Other.
 
-Edit stores, hours and discounts in data.js. Page wording is in index.html, colors are at the top of style.css.
+Edit stores and discounts in data.js, and opening hours in hours.js. Page wording is in index.html, colors are at the top of style.css.
 Paintings are in assets/. Replace a file with one of the same name to swap it.
 Fonts: Belleza and Hanken Grotesk, both under the SIL Open Font License.
 

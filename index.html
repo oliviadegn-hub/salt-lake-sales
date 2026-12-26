@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Twenty-Sixth: after-Christmas sales in Salt Lake County</title>
-<meta name="description" content="Opening times for after-Christmas sales across Salt Lake County on Saturday, December 26, 2026, and when prices are expected to drop again.">
+<meta name="description" content="Daily opening times for after-Christmas sales across Salt Lake County, December 26 to January 7, and when prices are expected to drop again.">
 <meta name="theme-color" content="#1e1b14">
 <meta name="claude:search" content="A guide to after-Christmas sales in Salt Lake County, Utah, with opening times for 17 store chains and the discount to expect each day from December 26 to January 7. Styled with old landscape paintings.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -29,14 +29,14 @@
   <div class="hero-foot">
     <button id="pause" type="button" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span class="lbl">Pause</span></button>
     <div class="hours" id="hours" role="group" aria-label="Choose an opening hour"></div>
-    <p>Saturday, Dec 26</p>
+    <p id="herodate"></p>
   </div>
 </section>
 
 <section class="intro">
   <h1>After-Christmas sales in Salt Lake County</h1>
   <svg class="stroke"><use href="#stroke"/></svg>
-  <p>Seventeen stores and 116 locations across the county, listed by the time they unlock the doors on Saturday. Below that, the holiday discounts to expect through early January.</p>
+  <p>Seventeen stores and 116 locations across the county, listed by the time they open each day. Below that, the holiday discounts to expect through January 7.</p>
 </section>
 
 <div class="marquee" aria-hidden="true">
@@ -47,10 +47,12 @@
 <section class="stores" id="stores">
   <div class="wrap">
     <h2>Who opens when</h2>
-    <p class="lede">Pick your side of the valley, then open a store for addresses and hours.</p>
-    <p class="past" id="past" hidden>These hours were for Saturday, Dec 26. Check with the store before you go today.</p>
+    <p class="lede">Pick a day and your side of the valley, then open a store for addresses and hours.</p>
+    <div class="days" role="group" aria-label="Choose a day"></div>
     <div class="areas" id="areas" role="group" aria-label="Filter by area"></div>
-    <div id="list" aria-live="polite"></div>
+    <p class="storeday" id="storeday" aria-live="polite"></p>
+    <p class="past" id="daynote" hidden></p>
+    <div id="list"></div>
   </div>
 </section>
 
@@ -61,7 +63,7 @@
       <h2>Prices, day by day</h2>
       <svg class="stroke"><use href="#stroke"/></svg>
       <p>This moves to the new day by itself through January 7. Pick a later day to see whether waiting pays off.</p>
-      <div class="days" id="days" role="group" aria-label="Choose a day"></div>
+      <div class="days" role="group" aria-label="Choose a day"></div>
       <p class="small">“Expected” discounts are based on past years, because few stores publish these dates. Branches can differ. <span id="checked"></span></p>
     </div>
     <div><h3 id="dayhead" aria-live="polite"></h3><ul class="drops" id="drops"></ul></div>
@@ -70,7 +72,7 @@
 
 <section class="advice">
   <div class="wrap">
-    <div><h2>Go Saturday for</h2><p>Artificial trees, gift sets, popular decor and anything you would be sorry to miss. Hobby Lobby and City Creek Center close on Sundays.</p></div>
+    <div><h2>Go early for</h2><p>Artificial trees, gift sets, popular decor and anything you would be sorry to miss. Hobby Lobby and City Creek Center close on Sundays.</p></div>
     <div><h2>Wait on</h2><p>Wrapping paper, cards, ornaments and string lights, if you don’t mind which ones are left. That is where the 75 to 90 percent days pay off.</p></div>
   </div>
 </section>
@@ -81,10 +83,10 @@
   <div class="cards">
     <a href="https://www.google.com/maps/search/?api=1&query=City+Creek+Center+Salt+Lake+City" target="_blank" rel="noopener">
       <img src="assets/lane.jpg" alt="" loading="lazy">
-      <span><b>City Creek Center</b><em>10 a.m. to 10 p.m. Saturday</em><em>Closed Sunday</em><i>50 S Main St, Salt Lake City</i></span></a>
+      <span><b>City Creek Center</b><em data-mall="City Creek Center|50 S Main St"></em><i>50 S Main St, Salt Lake City</i></span></a>
     <a href="https://www.google.com/maps/search/?api=1&query=Fashion+Place+Mall+Murray+UT" target="_blank" rel="noopener">
       <img src="assets/farm.jpg" alt="" loading="lazy">
-      <span><b>Fashion Place</b><em>10 a.m. to 9 p.m. Saturday</em><em>Noon to 6 p.m. Sunday</em><i>6191 S State St, Murray</i></span></a>
+      <span><b>Fashion Place</b><em data-mall="Fashion Place|6191 S State St"></em><i>6191 S State St, Murray</i></span></a>
   </div>
   <p class="also">Gap, J.Crew, Abercrombie &amp; Fitch, American Eagle, lululemon, Anthropologie, Pottery Barn, West Elm and Crate &amp; Barrel also have sales running. Check each one for a branch near you.</p>
 </section>
@@ -95,5 +97,5 @@
   <p>Hours were checked against store and map listings on December 25, 2026. They can change without notice, so call ahead for a special trip. This is an independent guide, not affiliated with any store listed.</p>
 </footer>
 <noscript><p style="padding:2rem">Turn on JavaScript to see the store list.</p></noscript>
-<script src="data.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="hours.js"></script><script src="app.js"></script>
 </body></html>

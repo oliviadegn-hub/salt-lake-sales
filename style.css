@@ -56,7 +56,10 @@ nav a:hover{color:var(--leaf)}
 .stores{background:linear-gradient(var(--mist),var(--mist2));color:var(--ink);padding-block:clamp(4.5rem,9vw,7.5rem)}
 .lede{margin:.8rem 0 1.8rem;font-size:1.15rem;color:var(--ink2);max-width:36rem}
 .past{border-left:0;background:var(--bank);color:var(--light);padding:.8rem 1rem;margin-bottom:1.5rem}
-.areas{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-bottom:2.5rem}
+.stores .days{max-width:none;grid-template-columns:repeat(13,1fr);margin:0 0 1.6rem}
+.stores .days button{background:#25221a17}.stores .days button:hover{background:#25221a30}.stores .days button[aria-pressed=true]{background:var(--leaf-ink);color:var(--light)}
+.storeday{font:400 1.9rem/1.2 var(--disp);margin-bottom:1rem}
+.areas{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-bottom:2rem}
 .areas button{min-height:44px;border-bottom:2px solid transparent;color:var(--ink2);font-weight:500}
 .areas button:hover{color:var(--ink)}
 .areas button[aria-pressed=true]{color:var(--ink);border-color:var(--leaf-ink)}
@@ -112,7 +115,9 @@ summary i::after{content:"+";display:inline-block;width:1ch;margin-left:.6rem;co
 footer{border-top:1px solid #eae5d226;padding:2.5rem var(--pad);display:flex;gap:2rem 5rem;justify-content:space-between;flex-wrap:wrap}
 footer p{max-width:38rem;font-size:.92rem;color:var(--soft)}
 
+@media(max-width:1000px){.stores .days{grid-template-columns:repeat(7,1fr)}}
 @media(max-width:760px){
+ .stores .days{grid-template-columns:repeat(5,1fr)}
  .mark b{font-size:1.25rem}.mark{font-size:.8rem}nav a{font-size:.95rem}nav{gap:.9rem}
  .hero-foot{grid-template-columns:auto 1fr}.hero-foot>p{display:none}.hours{justify-self:end}.hours button{min-width:3.7rem;font-size:1.05rem}.lbl{display:none}
  .hour{grid-template-columns:1fr}.hour h3{position:static;margin-bottom:.6rem}
