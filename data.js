@@ -1,3 +1,4 @@
+// Updated each morning through January 7, 2027 by a scheduled sales check. Update test: Dec 25, 10:50 PM.
 // Edit store details here. Each location is one line:
 //   ["area", "street address", "city", "opens", "closes"],
 // Write times like "9:00 AM" and "9:00 PM". For an all-day store, write "24 hours" for both.
