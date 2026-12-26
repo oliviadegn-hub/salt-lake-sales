@@ -40,6 +40,13 @@
       next: over ? "Sale ended " + label(s.ends) : next ? `Next: ${s.steps[next]} on ${label(next)}` : s.ends ? (s.ends === d ? "Last day" : "Ends " + label(s.ends)) : s.basis === "posted" ? "No end date given" : "" };
   }
 
+  // Smallest discount first. A range or an "up to" sorts by its highest number; no number goes last.
+  const size = (s, d) => {
+    const x = deal(s, d), n = (x.price.match(/\d+/g) || []).map(Number);
+    return x.over ? [999, 0] : n.length ? [Math.max(...n), /up to/i.test(x.price) ? 0 : Math.min(...n)] : [998, 0];
+  };
+  const bySale = d => (a, b) => { const p = size(a, d), q = size(b, d); return p[0] - q[0] || p[1] - q[1] || a.name.localeCompare(b.name); };
+
   // Hero: the main opening hours for today
   const art = [["rowboat", "50% 72%"], ["storm", "50% 60%"], ["lane", "50% 62%"], ["farm", "50% 55%"]];
   const lead = ["Doors at ", "Then ", "More at ", "Also at "];
@@ -82,7 +89,7 @@
     $("list").replaceChildren(...Object.keys(groups).map(Number).sort((x, y) => x - y).map(t => {
       const h = el("h3"), m = groupName(t).match(/^(\S+) ([ap]\.m\.)$/);
       m ? h.append(m[1], el("small", { textContent: m[2] })) : h.append(groupName(t));
-      return el("section", { className: "hour", id: "h" + t }, h, el("div", {}, ...groups[t].map(([s, br, more]) =>
+      return el("section", { className: "hour", id: "h" + t }, h, el("div", {}, ...groups[t].sort((a, b) => bySale(d)(a[0], b[0])).map(([s, br, more]) =>
         el("details", { open: open.has(s.name) }, el("summary", {}, el("b", { textContent: s.name }), el("span", { textContent: [saleText(s), more].filter(Boolean).join(". ") }), el("i", { textContent: br.length + (br.length > 1 ? " stores" : " store") })),
           el("ul", { className: "br" }, ...br.map(b => el("li", {},
             el("div", {}, el("a", { href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${s.name} ${b.address} Salt Lake County UT`), target: "_blank", rel: "noopener", textContent: b.address }), el("em", { textContent: ", " + b.city })),
@@ -98,7 +105,7 @@
     const d = chosen();
     document.querySelectorAll(".days").forEach(w => [...w.children].forEach((b, i) => { b.setAttribute("aria-pressed", days[i] === d); b.querySelector("small").textContent = days[i] === today ? "Today" : ""; }));
     $("dayhead").textContent = (d === today ? "Today, " : "") + long(d);
-    $("drops").replaceChildren(...D.stores.map(s => {
+    $("drops").replaceChildren(...[...D.stores].sort(bySale(d)).map(s => {
       const x = deal(s, d), why = s.basis === "posted" ? "Posted by the store" : "Expected";
       return el("li", { className: x.fresh ? "new" : x.over ? "over" : "" },
         el("div", {}, el("strong", { textContent: s.name }), el("small", { textContent: x.over ? x.next : `${s.on[0].toUpperCase() + s.on.slice(1)}. ${why}${x.fresh ? ", starts this day" : ""}` }), ...(x.next && !x.over ? [el("em", { textContent: x.next })] : [])),

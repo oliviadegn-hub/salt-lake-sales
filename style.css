@@ -127,3 +127,5 @@ footer p{max-width:38rem;font-size:.92rem;color:var(--soft)}
  .cards a{aspect-ratio:1}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+
+.sortnote{margin-bottom:.8rem}
