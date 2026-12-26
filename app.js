@@ -114,30 +114,52 @@
   }
   // The store list and the price list share one chosen day.
   document.querySelectorAll(".days").forEach(w => days.forEach(d => w.append(el("button", { type: "button", onclick: () => { picked = d; draw(); } }, label(d), el("small")))));
-  // Peak: the days in the guide when each store's discount is at its highest
+  // Peak: how each sale grows through the guide, and the first day it reaches its highest discount
+  const beats = (a, b) => a[0] - b[0] || a[1] - b[1];
+  const inks = ["#dba372", "#cd8850", "#b96c35", "#9c5122", "#7a3813", "#4d1f08"]; // 40% or less up to 90%
   function peakOf(s) {
-    const beats = (a, b) => a[0] - b[0] || a[1] - b[1];
-    const on = days.filter(d => !deal(s, d).over && deal(s, d).price !== "No sale listed");
-    if (!on.length) return null;
-    const rank = d => { const z = size(s, d); return z[0] >= 998 ? [0, 0] : z; };
-    const top = on.reduce((m, d) => beats(rank(d), rank(m)) > 0 ? d : m);
-    const run = on.slice(on.indexOf(top)), stop = run.findIndex(d => deal(s, d).price !== deal(s, top).price);
-    const held = stop < 0 ? run : run.slice(0, stop);
-    return { s, price: deal(s, top).price, rank: size(s, top), from: held[0], to: held.at(-1), n: held.length, open: held.at(-1) === D.lastDay && s.ends !== D.lastDay };
+    const runs = [];
+    days.forEach((d, i) => {
+      const x = deal(s, d); if (x.over || x.price === "No sale listed") return;
+      const z = size(s, d), last = runs.at(-1);
+      if (last && last.price === x.price && last.at + last.n === i) { last.n++; return; }
+      let ink = z[0] >= 998 ? -1 : Math.max(0, Math.min(5, Math.floor((z[0] - 40) / 10)));
+      const rank = z[0] >= 998 ? [0, 0] : z;
+      if (last && beats(rank, last.rank) > 0) ink = Math.min(5, Math.max(ink, last.ink + 1)); // every increase is darker
+      runs.push({ at: i, n: 1, price: x.price, rank, ink });
+    });
+    if (!runs.length) return null;
+    const top = runs.reduce((m, r) => beats(r.rank, m.rank) > 0 ? r : m), end = runs.at(-1);
+    const from = days[runs[0].at], to = days[end.at + end.n - 1], peakTo = days[top.at + top.n - 1];
+    const open = d => d === D.lastDay && s.ends !== D.lastDay;
+    return { s, runs, top, from, to, peakTo, peakDay: days[top.at], known: top.rank[0] > 0, saleOpen: open(to), peakOpen: open(peakTo) };
   }
   function peak() {
-    const rows = D.stores.map(peakOf).filter(Boolean).sort((a, b) => a.rank[0] - b.rank[0] || a.rank[1] - b.rank[1] || a.s.name.localeCompare(b.s.name));
+    const rows = D.stores.map(peakOf).filter(Boolean).sort((a, b) => b.known - a.known || beats(a.top.rank, b.top.rank) || a.s.name.localeCompare(b.s.name));
     $("peakdays").replaceChildren(...days.map(d => el("span", { className: d === today ? "now" : "", textContent: +d.slice(8) })));
+    $("peakscale").replaceChildren(...inks.map((c, i) => { const n = el("span", { textContent: `${40 + i * 10}%` }); n.style.background = c; n.style.color = i < 3 ? "#1e1b14" : "#eae5d2"; return n; }));
     $("peaklist").replaceChildren(...rows.map(p => {
-      const a = days.indexOf(p.from), now = today >= p.from && today <= p.to, gone = today > p.to;
-      const when = (p.from === p.to ? label(p.from) : `${label(p.from)} to ${label(p.to)}`) + (p.open ? " or later" : "");
-      const last = `${p.n} day${p.n > 1 ? "s" : ""}${p.open ? " or more" : ""}`;
-      const bar = el("div", { className: "track", ariaHidden: "true" }, el("i"));
-      bar.firstChild.style.gridColumn = `${a + 1} / span ${p.n}`;
-      return el("li", { className: gone ? "gone" : now ? "now" : "" },
-        el("div", { className: "who" }, el("strong", { textContent: p.s.name }), el("small", { textContent: p.s.on[0].toUpperCase() + p.s.on.slice(1) + (p.s.basis === "posted" ? ". Posted by the store" : ". Expected") })),
-        el("b", { textContent: p.price }),
-        el("div", { className: "when" }, el("span", { textContent: when }), el("small", { textContent: "Lasts " + last + (gone ? ". Peak is over" : now ? ". On now" : "") })), bar);
+      const { s, top } = p, gone = today > p.to, chart = el("div", { className: "chart", ariaHidden: "true" });
+      p.runs.forEach(r => {
+        const seg = el("i", { className: r.ink < 0 ? "plain" : "" }), t = (r.price.match(/[\d–-]+%/) || [""])[0];
+        if (r.n >= (t.length > 3 ? 3 : 2)) seg.textContent = t;
+        seg.style.gridColumn = `${r.at + 1} / span ${r.n}`;
+        if (r.ink >= 0) { seg.style.background = inks[r.ink]; seg.style.color = r.ink < 3 ? "#1e1b14" : "#eae5d2"; }
+        chart.append(seg);
+      });
+      if (p.known) {
+        const tag = el("span", { className: "tag", textContent: "Peak day" }), dot = el("u");
+        const late = top.at > 9;
+        tag.style.gridColumn = late ? `1 / ${top.at + 1}` : `${top.at + 2} / -1`; if (late) tag.style.justifySelf = "end";
+        dot.style.gridColumn = top.at + 1; chart.append(tag, dot);
+      }
+      const lasts = `${top.n} day${top.n > 1 ? "s" : ""}${p.peakOpen ? " or more" : ""}`;
+      const state = gone ? "Sale is over" : !p.known ? "" : today === p.peakDay ? "Peak day is today" : today > p.peakTo ? "Peak is over" : today > p.peakDay ? "At its peak now" : "";
+      return el("li", { className: gone ? "gone" : "" },
+        el("div", { className: "who" }, el("strong", { textContent: s.name }), el("small", { textContent: s.on[0].toUpperCase() + s.on.slice(1) + (s.basis === "posted" ? ". Posted by the store" : ". Expected") })),
+        el("b", { textContent: top.price }),
+        el("div", { className: "when" }, el("span", { textContent: p.known ? "Peak day: " + label(p.peakDay) : "No percentage given" }),
+          el("small", { textContent: p.known ? `Peak lasts ${lasts}` : "" }), el("small", { textContent: `On sale ${label(p.from)} to ${label(p.to)}${p.saleOpen ? " or later" : ""}` }), ...(state ? [el("em", { textContent: state })] : [])), chart);
     }));
   }
   function draw() { list(); day(); }
