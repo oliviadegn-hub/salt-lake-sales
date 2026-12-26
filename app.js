@@ -92,7 +92,7 @@
       return el("section", { className: "hour", id: "h" + t }, h, el("div", {}, ...groups[t].sort((a, b) => bySale(d)(a[0], b[0])).map(([s, br, more]) =>
         el("details", { open: open.has(s.name) }, el("summary", {}, el("b", { textContent: s.name }), el("span", { textContent: [saleText(s), more].filter(Boolean).join(". ") }), el("i", { textContent: br.length + (br.length > 1 ? " stores" : " store") })),
           el("ul", { className: "br" }, ...br.map(b => el("li", {},
-            el("div", {}, el("a", { href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${s.name} ${b.address} Salt Lake County UT`), target: "_blank", rel: "noopener", textContent: b.address }), el("em", { textContent: ", " + b.city })),
+            el("div", {}, el("a", { href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${s.name} ${b.address} ${D.region ? b.city + " " + D.region : "Salt Lake County UT"}`), target: "_blank", rel: "noopener", textContent: b.address }), el("em", { textContent: ", " + b.city })),
             el("span", { textContent: show24(b.h) }))))))));
     }));
     document.querySelectorAll("[data-mall]").forEach(m => { m.textContent = `${label(d)}: ${show24(hoursOn(...m.dataset.mall.split("|"), d))}`; });
