@@ -114,10 +114,36 @@
   }
   // The store list and the price list share one chosen day.
   document.querySelectorAll(".days").forEach(w => days.forEach(d => w.append(el("button", { type: "button", onclick: () => { picked = d; draw(); } }, label(d), el("small")))));
+  // Peak: the days in the guide when each store's discount is at its highest
+  function peakOf(s) {
+    const beats = (a, b) => a[0] - b[0] || a[1] - b[1];
+    const on = days.filter(d => !deal(s, d).over && deal(s, d).price !== "No sale listed");
+    if (!on.length) return null;
+    const rank = d => { const z = size(s, d); return z[0] >= 998 ? [0, 0] : z; };
+    const top = on.reduce((m, d) => beats(rank(d), rank(m)) > 0 ? d : m);
+    const run = on.slice(on.indexOf(top)), stop = run.findIndex(d => deal(s, d).price !== deal(s, top).price);
+    const held = stop < 0 ? run : run.slice(0, stop);
+    return { s, price: deal(s, top).price, rank: size(s, top), from: held[0], to: held.at(-1), n: held.length, open: held.at(-1) === D.lastDay && s.ends !== D.lastDay };
+  }
+  function peak() {
+    const rows = D.stores.map(peakOf).filter(Boolean).sort((a, b) => a.rank[0] - b.rank[0] || a.rank[1] - b.rank[1] || a.s.name.localeCompare(b.s.name));
+    $("peakdays").replaceChildren(...days.map(d => el("span", { className: d === today ? "now" : "", textContent: +d.slice(8) })));
+    $("peaklist").replaceChildren(...rows.map(p => {
+      const a = days.indexOf(p.from), now = today >= p.from && today <= p.to, gone = today > p.to;
+      const when = (p.from === p.to ? label(p.from) : `${label(p.from)} to ${label(p.to)}`) + (p.open ? " or later" : "");
+      const last = `${p.n} day${p.n > 1 ? "s" : ""}${p.open ? " or more" : ""}`;
+      const bar = el("div", { className: "track", ariaHidden: "true" }, el("i"));
+      bar.firstChild.style.gridColumn = `${a + 1} / span ${p.n}`;
+      return el("li", { className: gone ? "gone" : now ? "now" : "" },
+        el("div", { className: "who" }, el("strong", { textContent: p.s.name }), el("small", { textContent: p.s.on[0].toUpperCase() + p.s.on.slice(1) + (p.s.basis === "posted" ? ". Posted by the store" : ". Expected") })),
+        el("b", { textContent: p.price }),
+        el("div", { className: "when" }, el("span", { textContent: when }), el("small", { textContent: "Lasts " + last + (gone ? ". Peak is over" : now ? ". On now" : "") })), bar);
+    }));
+  }
   function draw() { list(); day(); }
 
   function refresh() {
-    hero(); draw();
+    hero(); draw(); peak();
     $("checked").textContent = `Sales last checked ${label(D.checked)}.` + (today > D.lastDay ? " This guide stopped on Jan 7." : "");
   }
   refresh(); setPaused(paused);

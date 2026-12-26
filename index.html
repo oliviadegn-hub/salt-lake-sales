@@ -18,7 +18,7 @@
 <header class="top">
   <a class="mark" href="#home">The<b>Twenty-Sixth</b></a>
   <nav aria-label="Main">
-    <a href="#stores">Stores</a><a href="#later">Prices by day</a><a href="#malls">Malls</a>
+    <a href="#stores">Stores</a><a href="#later">Prices<span class="wide"> by day</span></a><a href="#peak">Peak</a><a href="#malls">Malls</a>
   </nav>
 </header>
 
@@ -67,6 +67,16 @@
       <p class="small">“Expected” discounts are based on past years, because few stores publish these dates. Branches can differ. <span id="checked"></span></p>
     </div>
     <div><h3 id="dayhead" aria-live="polite"></h3><p class="small sortnote">Smallest discount to biggest. Sales with no set percentage are at the end.</p><ul class="drops" id="drops"></ul></div>
+  </div>
+</section>
+
+<section class="peak" id="peak">
+  <div class="wrap">
+    <h2>Peak</h2>
+    <p class="lede">The best days for each store: its highest discount between December 26 and January 7, when it starts and how long it lasts. Smallest peak to biggest.</p>
+    <div class="peakhead" aria-hidden="true"><div><span>December</span><span>January</span></div><div class="track" id="peakdays"></div></div>
+    <ul id="peaklist"></ul>
+    <p class="peaknote">“Or later” means no end date is known, so the sale may run past this guide, usually until stock is gone. The best days for price are often the worst for choice.</p>
   </div>
 </section>
 
