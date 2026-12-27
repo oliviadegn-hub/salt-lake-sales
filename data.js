@@ -7,7 +7,7 @@
 //   on: what the discount covers.  ends: last day of the sale, or "" if the store gave none.
 //   basis: "posted" if the store announced it, "expected" if it is based on past years.
 window.SITE = {
-  checked: "2026-12-25", // the day the sales were last looked up
+  checked: "2026-12-27", // the day the sales were last looked up
   firstDay: "2026-12-26", lastDay: "2027-01-07",
   areas: { all: "All of the county", slc: "Salt Lake City", central: "Murray, Midvale & Holladay", south: "Sandy, Draper, South Jordan & Riverton", west: "West Valley, Taylorsville & West Jordan" },
   stores: [
@@ -29,7 +29,7 @@ window.SITE = {
       ["west","5469 S Redwood Rd","Taylorsville"],
       ["west","7671 S 3800 W","West Jordan"],
       ["west","3555 S 8400 W","Magna, Neighborhood Market"]]},
-    { name: "The Home Depot", on: "holiday decor", basis: "expected", ends: "", steps: { "2026-12-26": "50–75% off" }, branches: [
+    { name: "The Home Depot", on: "select holiday decor", basis: "posted", ends: "", steps: { "2026-12-26": "Up to 75% off" }, branches: [
       ["slc","328 W 2100 S","Salt Lake City"],
       ["slc","3398 Highland Dr","Salt Lake City"],
       ["central","1310 E Park Centre Dr","Cottonwood Heights area"],
@@ -38,7 +38,7 @@ window.SITE = {
       ["south","3852 W 13400 S","Riverton"],
       ["west","4581 S 4000 W","West Valley City"],
       ["west","1538 W 9000 S","West Jordan"]]},
-    { name: "Lowe’s", on: "holiday items, stock varies", basis: "expected", ends: "", steps: { "2026-12-26": "75–90% off" }, branches: [
+    { name: "Lowe’s", on: "select holiday decorations, stock varies", basis: "posted", ends: "", steps: { "2026-12-26": "75% off" }, branches: [
       ["slc","1335 S 300 W","Salt Lake City"],
       ["central","469 W 4500 S","Murray"],
       ["south","9291 Quarry Bend Dr","Sandy"],
@@ -98,7 +98,7 @@ window.SITE = {
       ["south","147 E 12300 S","Draper"],
       ["west","3031 S 5600 W","West Valley City"],
       ["west","7292 S Plaza Center Dr","West Jordan"]]},
-    { name: "Michaels", on: "holiday items", basis: "expected", ends: "", steps: { "2026-12-26": "70% off" }, branches: [
+    { name: "Michaels", on: "holiday items", basis: "expected", ends: "", steps: { "2026-12-26": "Up to 60% off", "2026-12-28": "70% off" }, branches: [
       ["slc","2236 S 1300 E","Sugar House"],
       ["central","1128 E Fort Union Blvd","Midvale"],
       ["south","215 E 12300 S","Draper"],
@@ -115,7 +115,7 @@ window.SITE = {
       ["south","10210 S State St","Sandy"],
       ["south","4626 W Kestrel Range Rd","Riverton"],
       ["west","7113 S Plaza Center Dr","West Jordan"]]},
-    { name: "Ulta Beauty", on: "select jumbo sizes", basis: "posted", ends: "", steps: { "2026-12-26": "Up to 40% off" }, branches: [
+    { name: "Ulta Beauty", on: "select jumbo sizes", basis: "posted", ends: "2027-01-23", steps: { "2026-12-26": "Up to 40% off" }, branches: [
       ["slc","1202 Brickyard Rd","Salt Lake City"],
       ["central","900 E Fort Union Blvd","Midvale"],
       ["south","10409 S State St","Sandy"],
@@ -128,7 +128,7 @@ window.SITE = {
     { name: "Macy’s", on: "select styles", basis: "posted", ends: "2026-12-31", steps: { "2026-12-26": "20–60% off" }, branches: [
       ["slc","21 S Main St","City Creek Center"],
       ["central","6117 S State St","Fashion Place, Murray"]]},
-    { name: "Bath & Body Works", on: "Semi-Annual Sale", basis: "expected", ends: "", steps: { "2026-12-26": "Up to 75% off" }, branches: [
+    { name: "Bath & Body Works", on: "Semi-Annual Sale", basis: "posted", ends: "2027-01-10", steps: { "2026-12-26": "Up to 75% off" }, branches: [
       ["slc","1400 S Foothill Dr","Salt Lake City"],
       ["central","6191 S State St","Fashion Place, Murray"],
       ["central","1094 E Fort Union Blvd","Midvale"],
@@ -142,7 +142,7 @@ window.SITE = {
       ["central","6191 S State St","Fashion Place, Murray"],
       ["south","10450 S State St","Sandy"],
       ["west","3768 W Center Park Dr","West Jordan"]]},
-    { name: "Zara", on: "winter sale", basis: "posted", ends: "", steps: { "2026-12-26": "Prices vary" }, branches: [
+    { name: "Zara", on: "winter sale", basis: "posted", ends: "", steps: { "2026-12-26": "Up to 50% off" }, branches: [
       ["central","6191 S State St","Fashion Place, Murray"]]}
   ]
 };
