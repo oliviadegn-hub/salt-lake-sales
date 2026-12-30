@@ -7,7 +7,7 @@
 //   on: what the discount covers.  ends: last day of the sale, or "" if the store gave none.
 //   basis: "posted" if the store announced it, "expected" if it is based on past years.
 window.SITE = {
-  checked: "2026-12-29", // the day the sales were last looked up
+  checked: "2026-12-30", // the day the sales were last looked up
   firstDay: "2026-12-26", lastDay: "2027-01-07",
   areas: { all: "All of the county", slc: "Salt Lake City", central: "Murray, Midvale & Holladay", south: "Sandy, Draper, South Jordan & Riverton", west: "West Valley, Taylorsville & West Jordan" },
   stores: [

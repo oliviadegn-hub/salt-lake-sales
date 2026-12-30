@@ -107,7 +107,7 @@ window.HOURS = {
   "Macy’s|21 S Main St": ["10:00 AM-9:00 PM", "Closed", "10:00 AM-9:00 PM", "10:00 AM-7:00 PM", "Open, hours vary", "10:00 AM-9:00 PM", "Closed", "10:00 AM-9:00 PM"],
   "Macy’s|6117 S State St": ["10:00 AM-10:00 PM", "11:00 AM-8:00 PM", "10:00 AM-9:00 PM", "10:00 AM-7:00 PM", "Open, hours vary", "10:00 AM-9:00 PM", "11:00 AM-8:00 PM", "10:00 AM-9:00 PM"],
   "Bath & Body Works|1400 S Foothill Dr": ["10:00 AM-8:00 PM", "12:00 PM-5:00 PM", "10:00 AM-8:00 PM", "10:00 AM-6:00 PM", "Open, hours vary", "10:00 AM-8:00 PM", "12:00 PM-5:00 PM", "10:00 AM-8:00 PM"],
-  "Bath & Body Works|6191 S State St": ["10:00 AM-9:00 PM", "12:00 PM-6:00 PM", "10:00 AM-8:00 PM", "10:00 AM-6:00 PM", "Open, hours vary", "10:00 AM-9:00 PM", "12:00 PM-6:00 PM", "10:00 AM-8:00 PM"],
+  "Bath & Body Works|6191 S State St": ["10:00 AM-9:00 PM", "12:00 PM-6:00 PM", "10:00 AM-8:00 PM", "10:00 AM-6:00 PM", "10:00 AM-6:00 PM", "10:00 AM-9:00 PM", "12:00 PM-6:00 PM", "10:00 AM-8:00 PM"],
   "Bath & Body Works|1094 E Fort Union Blvd": ["10:00 AM-8:00 PM", "11:00 AM-6:00 PM", "10:00 AM-8:00 PM", "10:00 AM-6:00 PM", "Open, hours vary", "10:00 AM-8:00 PM", "11:00 AM-6:00 PM", "10:00 AM-8:00 PM"],
   "Bath & Body Works|10450 S State St": ["10:00 AM-9:00 PM", "11:00 AM-7:00 PM", "10:00 AM-8:00 PM", "10:00 AM-6:00 PM", "Open, hours vary", "10:00 AM-9:00 PM", "12:00 PM-6:00 PM", "11:00 AM-8:00 PM"],
   "Bath & Body Works|175 E 12300 S": ["10:00 AM-8:00 PM", "12:00 PM-6:00 PM", "10:00 AM-8:00 PM", "10:00 AM-6:00 PM", "Open, hours vary", "10:00 AM-8:00 PM", "12:00 PM-6:00 PM", "10:00 AM-8:00 PM"],
@@ -115,10 +115,10 @@ window.HOURS = {
   "Bath & Body Works|13253 S Teal Ridge Way": ["10:00 AM-9:00 PM", "12:00 PM-6:00 PM", "10:00 AM-9:00 PM", "10:00 AM-6:00 PM", "Open, hours vary", "10:00 AM-9:00 PM", "12:00 PM-6:00 PM", "10:00 AM-9:00 PM"],
   "Bath & Body Works|7085 S Plaza Center Dr": ["10:00 AM-9:00 PM", "11:00 AM-6:00 PM", "10:00 AM-9:00 PM", "10:00 AM-6:00 PM", "Open, hours vary", "10:00 AM-9:00 PM", "11:00 AM-6:00 PM", "10:00 AM-9:00 PM"],
   "Bath & Body Works|3601 S 2700 W": ["11:00 AM-9:00 PM", "12:00 PM-6:00 PM", "11:00 AM-8:00 PM", "11:00 AM-6:00 PM", "Open, hours vary", "11:00 AM-9:00 PM", "12:00 PM-6:00 PM", "11:00 AM-8:00 PM"],
-  "Victoria’s Secret|6191 S State St": ["10:00 AM-9:00 PM", "11:00 AM-7:00 PM", "10:00 AM-9:00 PM", "Not posted yet", "Not posted yet", "10:00 AM-9:00 PM", "11:00 AM-7:00 PM", "10:00 AM-9:00 PM"],
+  "Victoria’s Secret|6191 S State St": ["10:00 AM-9:00 PM", "11:00 AM-7:00 PM", "10:00 AM-9:00 PM", "10:00 AM-6:00 PM", "10:00 AM-6:00 PM", "10:00 AM-9:00 PM", "11:00 AM-7:00 PM", "10:00 AM-9:00 PM"],
   "Victoria’s Secret|10450 S State St": ["10:00 AM-9:00 PM", "11:00 AM-7:00 PM", "10:00 AM-9:00 PM", "Not posted yet", "Not posted yet", "10:00 AM-9:00 PM", "11:00 AM-7:00 PM", "10:00 AM-9:00 PM"],
   "Victoria’s Secret|3768 W Center Park Dr": ["10:00 AM-9:00 PM", "12:00 PM-6:00 PM", "10:00 AM-9:00 PM", "Not posted yet", "Not posted yet", "10:00 AM-9:00 PM", "12:00 PM-6:00 PM", "10:00 AM-9:00 PM"],
-  "Zara|6191 S State St": ["10:00 AM-9:00 PM", "12:00 PM-6:00 PM", "11:00 AM-8:00 PM", "Not posted yet", "Not posted yet", "10:00 AM-9:00 PM", "12:00 PM-6:00 PM", "11:00 AM-8:00 PM"],
+  "Zara|6191 S State St": ["10:00 AM-9:00 PM", "12:00 PM-6:00 PM", "11:00 AM-8:00 PM", "10:00 AM-6:00 PM", "10:00 AM-6:00 PM", "10:00 AM-9:00 PM", "12:00 PM-6:00 PM", "11:00 AM-8:00 PM"],
   "City Creek Center|50 S Main St": ["10:00 AM-10:00 PM", "Closed", "10:00 AM-8:00 PM", "Not posted yet", "Not posted yet", "10:00 AM-9:00 PM", "Closed", "10:00 AM-8:00 PM"],
-  "Fashion Place|6191 S State St": ["10:00 AM-9:00 PM", "12:00 PM-6:00 PM", "10:00 AM-8:00 PM", "10:00 AM-6:00 PM", "Not posted yet", "10:00 AM-9:00 PM", "12:00 PM-6:00 PM", "11:00 AM-8:00 PM"]
+  "Fashion Place|6191 S State St": ["10:00 AM-9:00 PM", "12:00 PM-6:00 PM", "10:00 AM-8:00 PM", "10:00 AM-6:00 PM", "10:00 AM-6:00 PM", "10:00 AM-9:00 PM", "12:00 PM-6:00 PM", "11:00 AM-8:00 PM"]
 };
