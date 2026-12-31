@@ -7,7 +7,7 @@
 //   on: what the discount covers.  ends: last day of the sale, or "" if the store gave none.
 //   basis: "posted" if the store announced it, "expected" if it is based on past years.
 window.SITE = {
-  checked: "2026-12-30", // the day the sales were last looked up
+  checked: "2026-12-31", // the day the sales were last looked up
   firstDay: "2026-12-26", lastDay: "2027-01-07",
   areas: { all: "All of the county", slc: "Salt Lake City", central: "Murray, Midvale & Holladay", south: "Sandy, Draper, South Jordan & Riverton", west: "West Valley, Taylorsville & West Jordan" },
   stores: [
@@ -89,7 +89,7 @@ window.SITE = {
       ["west","5557 W 4100 S","West Valley City"],
       ["west","7777 S Redwood Rd","West Jordan"],
       ["west","4082 S Redwood Rd","Taylorsville area"]]},
-    { name: "Hobby Lobby", on: "Christmas items, not candy or food", basis: "posted", ends: "2027-01-02", steps: { "2026-12-26": "60% off" }, note: "Closed Sunday", branches: [
+    { name: "Hobby Lobby", on: "Christmas items (80% online, stores may still be 60%), not candy or food", basis: "posted", ends: "2027-01-02", steps: { "2026-12-26": "60% off", "2026-12-30": "60–80% off" }, note: "Closed Sunday", branches: [
       ["south","9347 Quarry Bend Dr","Sandy"],
       ["south","11681 S Parkway Plaza Dr","South Jordan"],
       ["west","3601 S 2700 W","West Valley City"]]},
