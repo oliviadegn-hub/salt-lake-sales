@@ -7,7 +7,7 @@
 //   on: what the discount covers.  ends: last day of the sale, or "" if the store gave none.
 //   basis: "posted" if the store announced it, "expected" if it is based on past years.
 window.SITE = {
-  checked: "2026-12-31", // the day the sales were last looked up
+  checked: "2027-01-01", // the day the sales were last looked up
   firstDay: "2026-12-26", lastDay: "2027-01-07",
   areas: { all: "All of the county", slc: "Salt Lake City", central: "Murray, Midvale & Holladay", south: "Sandy, Draper, South Jordan & Riverton", west: "West Valley, Taylorsville & West Jordan" },
   stores: [
@@ -89,11 +89,11 @@ window.SITE = {
       ["west","5557 W 4100 S","West Valley City"],
       ["west","7777 S Redwood Rd","West Jordan"],
       ["west","4082 S Redwood Rd","Taylorsville area"]]},
-    { name: "Hobby Lobby", on: "Christmas items (80% online, stores may still be 60%), not candy or food", basis: "posted", ends: "2027-01-02", steps: { "2026-12-26": "60% off", "2026-12-30": "60–80% off" }, note: "Closed Sunday", branches: [
+    { name: "Hobby Lobby", on: "Christmas items, not candy or food", basis: "posted", ends: "2027-01-02", steps: { "2026-12-26": "60% off", "2026-12-30": "60–80% off", "2027-01-01": "80% off" }, note: "Closed Sunday", branches: [
       ["south","9347 Quarry Bend Dr","Sandy"],
       ["south","11681 S Parkway Plaza Dr","South Jordan"],
       ["west","3601 S 2700 W","West Valley City"]]},
-    { name: "Kohl’s", on: "select items in the End-of-Year Clearance", basis: "expected", ends: "", steps: { "2026-12-26": "30–70% off", "2027-01-01": "70% off" }, branches: [
+    { name: "Kohl’s", on: "clearance, with new markdowns", basis: "posted", ends: "", steps: { "2026-12-26": "30–70% off", "2027-01-01": "Up to 70% off" }, branches: [
       ["slc","1154 Brickyard Rd","Salt Lake City"],
       ["south","147 E 12300 S","Draper"],
       ["west","3031 S 5600 W","West Valley City"],
@@ -125,7 +125,7 @@ window.SITE = {
     { name: "Nordstrom", on: "designer clearance", basis: "posted", ends: "2027-01-03", steps: { "2026-12-26": "Up to 40% extra" }, branches: [
       ["slc","55 S West Temple","City Creek Center"],
       ["central","6191 S State St","Fashion Place, Murray"]]},
-    { name: "Macy’s", on: "select styles", basis: "posted", ends: "2026-12-31", steps: { "2026-12-26": "20–60% off" }, branches: [
+    { name: "Macy’s", on: "select styles in the New Year’s Sale", basis: "posted", ends: "2027-01-03", steps: { "2026-12-26": "20–60% off", "2027-01-01": "20–50% off" }, branches: [
       ["slc","21 S Main St","City Creek Center"],
       ["central","6117 S State St","Fashion Place, Murray"]]},
     { name: "Bath & Body Works", on: "Semi-Annual Sale", basis: "posted", ends: "2027-01-10", steps: { "2026-12-26": "Up to 75% off" }, branches: [
