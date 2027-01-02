@@ -7,7 +7,7 @@
 //   on: what the discount covers.  ends: last day of the sale, or "" if the store gave none.
 //   basis: "posted" if the store announced it, "expected" if it is based on past years.
 window.SITE = {
-  checked: "2027-01-01", // the day the sales were last looked up
+  checked: "2027-01-02", // the day the sales were last looked up
   firstDay: "2026-12-26", lastDay: "2027-01-07",
   areas: { all: "All of the county", slc: "Salt Lake City", central: "Murray, Midvale & Holladay", south: "Sandy, Draper, South Jordan & Riverton", west: "West Valley, Taylorsville & West Jordan" },
   stores: [
@@ -93,7 +93,7 @@ window.SITE = {
       ["south","9347 Quarry Bend Dr","Sandy"],
       ["south","11681 S Parkway Plaza Dr","South Jordan"],
       ["west","3601 S 2700 W","West Valley City"]]},
-    { name: "Kohl’s", on: "clearance, with new markdowns", basis: "posted", ends: "", steps: { "2026-12-26": "30–70% off", "2027-01-01": "Up to 70% off" }, branches: [
+    { name: "Kohl’s", on: "clothing, bedding and more in the New Year’s Clearance Sale", basis: "posted", ends: "2027-01-03", steps: { "2026-12-26": "30–70% off", "2027-01-01": "Up to 70% off" }, branches: [
       ["slc","1154 Brickyard Rd","Salt Lake City"],
       ["south","147 E 12300 S","Draper"],
       ["west","3031 S 5600 W","West Valley City"],
@@ -105,7 +105,7 @@ window.SITE = {
       ["south","13282 S Kestrel Range Rd","Riverton"],
       ["west","3061 S 5600 W","West Valley City"],
       ["west","7668 S Campus View Dr","West Jordan"]]},
-    { name: "Best Buy", on: "Year-End Sale on TVs, computers and more", basis: "posted", ends: "2026-12-31", steps: { "2026-12-26": "Prices vary" }, branches: [
+    { name: "Best Buy", on: "select TVs in the New Year Sale, other deals vary", basis: "posted", ends: "", steps: { "2026-12-26": "Prices vary", "2027-01-01": "Up to 50% off" }, branches: [
       ["slc","261 W 2100 S","Salt Lake City"],
       ["south","35 E 11400 S","Sandy"],
       ["west","7643 S Jordan Landing Blvd","West Jordan"]]},
